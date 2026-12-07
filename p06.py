@@ -67,24 +67,26 @@ print(result)
 print("*** part 2")
 
 # lay out graph in any orientation to start
-visited = {corners[0]}
+# start with top border, starting from a corner
 grid = []
+visited = {corners[0]}
 row = [corners[0]]
+
+# bootstrap with one adjacent piece
 e = next(e for e in d[corners[0]])
 row.append(e)
 visited.add(e)
+
 # top is border
-while e not in corners:
-    candidates = d[e]
-    for c in candidates:
-        if (c in edges or c in corners) and c not in visited:
-            e = c
-            row.append(c)
-            visited.add(c)
-            break
+while row[-1] not in corners:
+    c = next(x for x in d[row[-1]] if (x in edges or x in corners) and x not in visited)
+    row.append(c)
+    visited.add(c)
 
 grid.append(row)
-while True:
+
+# we know it's a square and we know how long it is, fill the rest in
+for i in range(len(row) - 1):
     next_row = []
     # fill in remainder
     # first must be an edge piece directly under row[0]
@@ -96,7 +98,6 @@ while True:
     
     row = next_row
     grid.append(next_row)
-    if row[0] in corners: break # last row
 
 points = dict()
 for i in range(len(grid)):
@@ -127,3 +128,4 @@ doing the last mile by hand:
 # similar transform yields -17, 22 from origin
 # so if origin is 47,30 then 2026 is 30,52
 ### 
+"""
